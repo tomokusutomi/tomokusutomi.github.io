@@ -1,6 +1,6 @@
 /* Base */
 html, body { height: 100%; }
-body { margin: 0; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', system-ui, -apple-system, sans-serif; color: #180707; line-height: 2.4; font-size: 14px; background-color: #EAEAEC; }
+body { margin: 0; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', system-ui, -apple-system, sans-serif; color: #180707; line-height: 2.4; font-size: 14px; background-color: #F3F3F3; }
 .container { max-width: 880px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
 .header .container { padding-left: 80px; }
 a { color: inherit; text-decoration: none; }
