@@ -123,6 +123,24 @@ a { color: inherit; text-decoration: none; }
 .form-submit:hover { opacity: 0.85; }
 .contact-thanks p { font-size: 14px; line-height: 2.4; }
 .contact .contact-mail { margin-top: 24px; }
+/* 事業内容：何をするかを手順・項目で見せる */
+.service-steps { list-style: none; counter-reset: step; margin: 6px 0 0; padding: 0; }
+.service-steps li { counter-increment: step; position: relative; padding: 0 0 12px 34px; font-size: 14px; line-height: 1.7; }
+.service-steps li::before { content: counter(step); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 999px; background: #FF3702; color: #fff; font-size: 12px; font-weight: 700; line-height: 22px; text-align: center; }
+.service-steps li::after { content: ""; position: absolute; left: 10.5px; top: 25px; bottom: 1px; width: 1px; background: rgba(255,55,2,0.35); }
+.service-steps li:last-child { padding-bottom: 0; }
+.service-steps li:last-child::after { display: none; }
+.service-chips { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.service-chips li { font-size: 13px; line-height: 1.5; padding: 6px 12px; border-radius: 999px; background: rgba(255,55,2,0.08); color: #180707; }
+/* これまでの取り組み：カードとアイコン */
+.works-block { display: block; }
+.works-group { display: flex; align-items: baseline; gap: 12px; }
+.works-cards { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.work-card { background: #fff; border-radius: 12px; padding: 20px 20px 18px; }
+.work-icon { width: 32px; height: 32px; display: block; margin-bottom: 10px; fill: none; stroke: #FF3702; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.works .work-card h3 { font-size: 15px; line-height: 1.6; margin: 0 0 6px; }
+.works .work-card p { margin: 0; font-size: 13px !important; line-height: 1.8 !important; color: rgba(24,7,7,0.75); }
+@media (max-width: 768px) { .works-cards { grid-template-columns: 1fr; } }
 .note { margin-top: 12px; font-size: 14px; color: rgba(24,7,7,0.6); }
 .contact-mail a { text-decoration: underline; font-weight: 500; }
 
