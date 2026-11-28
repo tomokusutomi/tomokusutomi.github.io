@@ -85,6 +85,19 @@ a { color: inherit; text-decoration: none; }
 .founder-inner { display: flex; gap: 32px; align-items: flex-start; margin-top: 12px; }
 .founder-photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; flex: none; }
 .founder-name { font-size: 20px; letter-spacing: 0.06em; margin: 8px 0 4px; }
+.career { list-style: none; counter-reset: cr; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.career li { counter-increment: cr; position: relative; padding: 34px 16px 0 0; }
+.career li::before { content: counter(cr); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 999px; background: rgba(255,55,2,0.12); color: #180707; font-size: 12px; font-weight: 700; line-height: 22px; text-align: center; }
+.career li::after { content: ""; position: absolute; left: 30px; right: 8px; top: 11px; height: 1px; background: rgba(255,55,2,0.3); }
+.career li:last-child::after { display: none; }
+.career-title { display: block; font-size: 15px; font-weight: 700; line-height: 1.6; }
+.career-sub { display: block; font-size: 13px; line-height: 1.7; color: rgba(24,7,7,0.65); margin-top: 2px; }
+.founder p.career-note { margin: 16px 0 0; font-size: 14px; line-height: 1.9; }
+@media (max-width: 768px) {
+  .career { grid-template-columns: 1fr; }
+  .career li { padding: 0 0 16px 34px; }
+  .career li::after { left: 10.5px; right: auto; top: 25px; bottom: 2px; width: 1px; height: auto; }
+}
 .founder-role { font-size: 13px; font-weight: 400; color: rgba(24,7,7,0.6); margin-left: 12px; letter-spacing: 0.04em; }
 .note-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 13px; font-weight: 500; color: #180707; border-bottom: none; }
 .note-link img { display: block; width: 58px; height: 22px; margin: 0 6px 0 0; position: relative; top: -2px; }
