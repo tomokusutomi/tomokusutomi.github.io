@@ -52,3 +52,24 @@
   .spec th { white-space: normal; width: 36%; }
   .cta { padding: 24px 20px 28px; }
 }
+
+/* 数字カード・流れ図（サービスページ） */
+.stats { list-style: none; margin: 20px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stats li { background: #fff; border-radius: 12px; padding: 16px 18px 14px; }
+.stats .stat-label { display: block; font-size: 12px; line-height: 1.6; color: rgba(24,7,7,0.6); }
+.stats .stat-value { display: block; font-size: 24px; font-weight: 700; line-height: 1.4; letter-spacing: 0.01em; margin: 2px 0; }
+.stats .stat-value small { font-size: 14px; font-weight: 500; }
+.stats .stat-note { display: block; font-size: 13px; line-height: 1.6; color: rgba(24,7,7,0.75); }
+.flow { list-style: none; counter-reset: fl; margin: 16px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.flow li { counter-increment: fl; position: relative; background: #fff; border-radius: 12px; padding: 16px 16px 14px; }
+.flow li::before { content: counter(fl); display: block; width: 22px; height: 22px; border-radius: 999px; background: rgba(255,55,2,0.12); color: #180707; font-size: 12px; font-weight: 700; line-height: 22px; text-align: center; margin-bottom: 8px; }
+.flow li::after { content: "→"; position: absolute; right: -13px; top: 14px; width: 14px; text-align: center; color: #FF3702; font-size: 13px; line-height: 26px; z-index: 1; }
+.flow li:last-child::after { display: none; }
+.flow .flow-when { display: block; font-size: 12px; color: rgba(24,7,7,0.6); line-height: 1.6; }
+.flow .flow-title { display: block; font-size: 15px; font-weight: 700; line-height: 1.6; margin-bottom: 4px; }
+.flow .flow-text { display: block; font-size: 13px; line-height: 1.8; color: rgba(24,7,7,0.75); }
+@media (max-width: 768px) {
+  .stats { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .flow li::after { content: "↓"; right: auto; left: 20px; top: auto; bottom: -19px; line-height: 26px; }
+}
