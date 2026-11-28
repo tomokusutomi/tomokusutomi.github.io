@@ -782,7 +782,7 @@
     </script>
     <script>
     (function(){
-      // 事業内容のアイコン: ヒーローと同じ粒子シェーディングで球・三角錐・立方体を静止描画
+      // 事業内容のアイコン: ヒーローと同じ粒子シェーディングで球・三角錐・立方体を回転させて描画
       var BRAND=[255,55,2], TILT=0.42, ANGLE=0.6, N=700;
       function sphere(n){var o=[],ga=Math.PI*(3-Math.sqrt(5));for(var i=0;i<n;i++){var y=1-2*(i+.5)/n,r=Math.sqrt(Math.max(0,1-y*y)),t=ga*i;var p=[Math.cos(t)*r,y,Math.sin(t)*r];o.push({p:[p[0]*.92,p[1]*.92,p[2]*.92],n:p});}return o;}
       var T=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(function(v){var s=1.08/Math.sqrt(3);return[v[0]*s,v[1]*s,v[2]*s];}),TF=[[0,1,2],[0,1,3],[0,2,3],[1,2,3]];
@@ -791,19 +791,42 @@
       var SH={sphere:sphere,tetra:tetra,cube:cube};
       function mkRot(angle,tilt){var ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);return function(v){var x=v[0]*ca+v[2]*sa,z=-v[0]*sa+v[2]*ca;return[x,v[1]*ct-z*st,v[1]*st+z*ct];};}
       var VIEW={sphere:[0.6,0.42],tetra:[1.4,0.5],cube:[0.6,0.42]};
-      document.querySelectorAll('canvas.service-icon').forEach(function(cv){
-        var ctx=cv.getContext('2d'),W=cv.width,H=cv.height,s=W*(cv.dataset.shape==='tetra'?0.40:0.33),cx=W/2,cy=H/2+(cv.dataset.shape==='tetra'?W*0.04:0);
-        var vw=VIEW[cv.dataset.shape],rot=mkRot(vw[0],vw[1]);
-        var pts=SH[cv.dataset.shape](N).map(function(q){var p=rot(q.p),n=rot(q.n);return{x:cx+p[0]*s,y:cy+p[1]*s,z:p[2],nz:n[2],lit:Math.max(0,n[0]*(-.35)+n[1]*(-.5)+n[2]*.79)};});
-        pts.sort(function(a,b){return a.z-b.z;});
-        var r=s*.082;
-        pts.forEach(function(q){
-          if(q.nz<-.05)return;
-          var cull=q.nz<.12?Math.max(0,(q.nz+.05)/.17):1;
-          var tone=.58+.42*Math.min(1,q.lit*1.25);
-          ctx.fillStyle='rgba('+(BRAND[0]*tone|0)+','+(BRAND[1]*tone|0)+','+(BRAND[2]*tone|0)+','+cull.toFixed(2)+')';
-          ctx.beginPath();ctx.arc(q.x,q.y,r,0,6.2832);ctx.fill();
-        });
+      var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var SPIN={sphere:0.55,tetra:0.6,cube:0.5};   // 回転速度 rad/s
+      document.querySelectorAll('canvas.service-icon').forEach(function(cv,idx){
+        var shape=cv.dataset.shape,ctx=cv.getContext('2d'),W=cv.width,H=cv.height,s=W*(shape==='tetra'?0.38:0.32),cx=W/2,cy0=H/2+(shape==='tetra'?W*0.04:0);
+        var vw=VIEW[shape],src=SH[shape](N),r=s*.082;
+        var pts=src.map(function(){return{x:0,y:0,z:0,nz:0,lit:0};});
+        function draw(angle,bob){
+          var rot=mkRot(angle,vw[1]),cy=cy0+bob;
+          for(var i=0;i<src.length;i++){var p=rot(src[i].p),n=rot(src[i].n),q=pts[i];q.x=cx+p[0]*s;q.y=cy+p[1]*s;q.z=p[2];q.nz=n[2];q.lit=Math.max(0,n[0]*(-.35)+n[1]*(-.5)+n[2]*.79);}
+          pts.sort(function(a,b){return a.z-b.z;});
+          ctx.clearRect(0,0,W,H);
+          for(var k=0;k<pts.length;k++){
+            var q=pts[k];
+            if(q.nz<-.05)continue;
+            var cull=q.nz<.12?Math.max(0,(q.nz+.05)/.17):1;
+            var tone=.58+.42*Math.min(1,q.lit*1.25);
+            ctx.fillStyle='rgba('+(BRAND[0]*tone|0)+','+(BRAND[1]*tone|0)+','+(BRAND[2]*tone|0)+','+cull.toFixed(2)+')';
+            ctx.beginPath();ctx.arc(q.x,q.y,r,0,6.2832);ctx.fill();
+          }
+        }
+        draw(vw[0],0);
+        if(reduced)return;
+        // ゆっくり回転＋わずかな上下の浮遊。画面外・タブ非表示のときは止める
+        var angle=vw[0],t=idx*1.3,last=null,raf=null,onScreen=false;
+        function loop(ts){
+          if(last===null)last=ts;
+          var dt=Math.min(.05,(ts-last)/1000);last=ts;
+          angle+=SPIN[shape]*dt;t+=dt;
+          draw(angle,Math.sin(t*1.4)*W*.022);
+          raf=requestAnimationFrame(loop);
+        }
+        function start(){if(raf===null&&onScreen&&!document.hidden){last=null;raf=requestAnimationFrame(loop);}}
+        function stop(){if(raf!==null){cancelAnimationFrame(raf);raf=null;}}
+        if('IntersectionObserver' in window){new IntersectionObserver(function(es){onScreen=es[0].isIntersecting;onScreen?start():stop();}).observe(cv);}
+        else{onScreen=true;start();}
+        document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
       });
     })();
     </script>
