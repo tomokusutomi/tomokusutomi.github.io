@@ -126,3 +126,7 @@
   .datebar li::after { left: 5.5px; right: auto; top: 19px; bottom: 0; width: 1px; height: auto; }
   .spec-ox th { width: 40%; }
 }
+
+/* 本文中のリンク：FAQ内のリンクと同じ見た目にそろえる（2026-12-19） */
+.article .lead a, .article p:not(.sources):not(.article-meta) > a, .article .points a, .article .checks a, .article .plan-text a, .article .usecases p a, .article .flow-text a, .article .spec a { color: #D42C00; border-bottom: 1px solid currentColor; }
+.article .lead a:hover, .article p:not(.sources):not(.article-meta) > a:hover, .article .points a:hover, .article .checks a:hover, .article .plan-text a:hover, .article .usecases p a:hover, .article .flow-text a:hover, .article .spec a:hover { color: #FF3702; }

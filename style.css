@@ -384,3 +384,7 @@ a { color: inherit; text-decoration: none; }
 .contact-3d { position: absolute; left: -8%; top: -14px; width: 116%; height: 200px; display: block; pointer-events: none; }
 .contact-shapes.has-3d i { visibility: hidden; }
 @media (max-width: 768px) { .contact-3d { left: -4%; top: -8px; width: 108%; height: 140px; } }
+
+/* 事業内容カードの本文中リンク（2026-12-19） */
+.service .service-text a { color: #D42C00; border-bottom: 1px solid currentColor; }
+.service .service-text a:hover { color: #FF3702; }
