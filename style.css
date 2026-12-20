@@ -411,3 +411,7 @@ a { color: inherit; text-decoration: none; }
 .form-check:has(input:focus-visible) { outline: 2px solid #FF3702; outline-offset: 2px; }
 .form-group.form-checks label.form-check { display: inline-flex; margin: 0; font-weight: 400; font-size: 13px; line-height: 1.5; }
 .contact-card .form-group.form-checks .form-check input, .form-group.form-checks .form-check input { width: 16px; height: 16px; padding: 0; margin: 0; border-radius: 3px; flex: none; }
+/* 問い合わせ：無料のAI活用診断の説明（12/20） */
+.contact-offer { margin-top: 20px; font-size: 14px; line-height: 1.9; color: rgba(255,255,255,0.82); max-width: 420px; }
+.contact-offer strong { display: block; color: #fff; font-size: 15px; margin-bottom: 4px; }
+@media (max-width: 768px) { .contact-offer { font-size: 13px; } }
