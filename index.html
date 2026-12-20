@@ -465,6 +465,30 @@
                         <label for="cf-phone">電話番号</label>
                         <input type="tel" id="cf-phone" name="entry.995650789">
                     </div>
+                    <fieldset class="form-group form-checks">
+                        <legend>ご相談したいこと <span class="optional">（複数選択可）</span></legend>
+                        <div class="form-check-list">
+                            <label class="form-check"><input type="checkbox" name="entry.720930701" value="生成AI研修"><span>生成AI研修</span></label>
+                            <label class="form-check"><input type="checkbox" name="entry.720930701" value="AI顧問"><span>AI顧問</span></label>
+                            <label class="form-check"><input type="checkbox" name="entry.720930701" value="AI導入支援"><span>AI導入支援</span></label>
+                            <label class="form-check"><input type="checkbox" name="entry.720930701" value="広告・マーケティング"><span>広告・マーケティング</span></label>
+                            <label class="form-check"><input type="checkbox" name="entry.720930701" value="Webサイト・ECサイト・アプリ"><span>Webサイト・ECサイト・アプリ</span></label>
+                            <label class="form-check"><input type="checkbox" name="entry.720930701" value="まだ決まっていない"><span>まだ決まっていない</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="form-group">
+                        <label for="cf-source">当社を知ったきっかけ</label>
+                        <select id="cf-source" name="entry.65496990">
+                            <option value="">選択してください（任意）</option>
+                            <option value="Google検索">Google検索</option>
+                            <option value="AIアシスタント（ChatGPT・Claudeなど）">AIアシスタント（ChatGPT・Claudeなど）</option>
+                            <option value="セミナー・講演">セミナー・講演</option>
+                            <option value="知人・取引先からの紹介">知人・取引先からの紹介</option>
+                            <option value="SNS">SNS</option>
+                            <option value="Googleマップ">Googleマップ</option>
+                            <option value="その他">その他</option>
+                        </select>
+                    </div>
                     <div class="form-group">
                         <label for="cf-message">お問合せ内容</label>
                         <textarea id="cf-message" name="entry.2056757373" rows="5"></textarea>
@@ -493,9 +517,12 @@
         if (!form.checkValidity()) { form.reportValidity(); return; }
         // スパム対策: ハニーポット入力あり / 表示から3秒未満の送信は静かに破棄
         if (form.website.value || Date.now() - openedAt < 3000) { form.style.display = 'none'; thanks.hidden = false; return; }
-        if (window.gtag) gtag('event', 'generate_lead', { method: 'contact_form' });
+        var src = form.querySelector('#cf-source');
+        var wants = Array.prototype.map.call(form.querySelectorAll('input[name="entry.720930701"]:checked'), function(c){ return c.value; });
+        if (window.gtag) gtag('event', 'generate_lead', { method: 'contact_form', lead_source: (src && src.value) || '(未回答)', lead_interest: wants.join('・') || '(未回答)' });
         var data = new FormData(form);
         data.delete('website');
+        if (!data.get('entry.65496990')) data.delete('entry.65496990');
         var params = new URLSearchParams(data).toString();
         var iframe = document.getElementById('hidden-iframe');
         var action = 'https://docs.google.com/forms/d/e/1FAIpQLSeBp2HmBKgbuk1nF9T9h3LX3WWJodRKvR91tOx6GQoKLzvCag/formResponse?' + params;
