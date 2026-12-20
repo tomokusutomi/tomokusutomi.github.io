@@ -388,3 +388,11 @@ a { color: inherit; text-decoration: none; }
 /* 事業内容カードの本文中リンク（2026-12-19） */
 .service .service-text a { color: #D42C00; border-bottom: 1px solid currentColor; }
 .service .service-text a:hover { color: #FF3702; }
+
+/* ビジョンの下に置く「何をする会社か」（2026-12-20） */
+.hero-copy .hero-what { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(24,7,7,0.12); display: inline-block; }
+.hero-copy .hero-what strong { display: block; font-size: clamp(16px, 1.9vw, 20px); font-weight: 700; letter-spacing: 0.04em; color: #180707; }
+.hero-copy .hero-what strong, .hero-copy .hero-what .hero-what-sub { line-height: 1.7; }
+.hero-copy .hero-what .hero-what-sub { display: block; margin-top: 6px; font-size: 13px; color: rgba(24,7,7,0.7); }
+.hero-copy .hero-what .nb { display: inline-block; }
+@media (max-width: 768px) { .hero-copy .hero-what strong { font-size: 15px; } .hero-copy .hero-what .hero-what-sub { font-size: 12px; } }
